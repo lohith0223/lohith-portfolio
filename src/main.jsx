@@ -91,6 +91,19 @@ const projects = [
       'Improved user flow for discovering meals, ingredients and cooking inspiration.'
     ],
     accent: 'violet'
+  },
+  {
+    id: '03',
+    title: 'Creative Media Editor & Program Coordinator',
+    tags: ['Video Editing', 'Branding', 'Event Coordination', 'Content Creation'],
+    summary: 'A creative media program covering promotional videos, reels, branding assets, event coordination and campaign execution for the MBA department.',
+    image: skillCreativeImage,
+    details: [
+      'Edited 30+ promotional videos, reels and branded content pieces.',
+      'Coordinated promotional activities and events from planning through delivery.',
+      'Created visual campaigns that kept communication consistent across channels.'
+    ],
+    accent: 'rose'
   }
 ];
 
@@ -451,8 +464,8 @@ function App() {
           <div className="section-heading">
             <p className="eyebrow">Projects</p>
             <h2>
-              Case studies<br />
-              worth the click.
+              Selected projects<br />
+              built to be used.
             </h2>
           </div>
 
