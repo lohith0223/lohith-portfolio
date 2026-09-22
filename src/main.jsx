@@ -1,7 +1,7 @@
 ﻿import { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
-import resumePdf from './assets/Lohith D Resume.pdf';
+import resumePdf from './assets/Lohith D_Resume.pdf';
 import aboutPortrait from './assets/about-portrait.webp';
 import heroPortraitOptimized from './assets/hero-portrait.webp';
 import projectLibraryImage from './assets/project-library.webp';
