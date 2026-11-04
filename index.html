@@ -1,17 +1,457 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Lohith D is a UI/UX designer, content creator, and editor based in Bengaluru, creating clear interfaces and visual stories." />
-    <meta name="theme-color" content="#080b12" />
-    <meta property="og:title" content="Lohith D — UI/UX Designer, Content Creator & Editor" />
-    <meta property="og:description" content="UI/UX design, content creation, editing, and frontend work by Lohith D." />
-    <meta property="og:type" content="website" />
-    <title>Lohith D — UI/UX Designer, Content Creator & Editor</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lohith D Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: cinematic single-page scroll — full-bleed hero, film-strip work, wide-margin editorial sections, oversized closing CTA. */
+:root{
+  --bg:#0b0a09;        /* lamp-black, warm */
+  --bg-2:#141210;      /* raised panel */
+  --line:#2a2622;      /* rules */
+  --fg:#efe9df;        /* bone white */
+  --fg-2:#9b9388;      /* muted copy */
+  --accent:#e4572e;    /* film-leader orange */
+  --accent-2:#f2b56b;  /* warm highlight */
+  --display:'Anton','Impact','Arial Narrow',sans-serif;
+  --serif:'Instrument Serif','Georgia',serif;
+  --body:'Figtree','Helvetica Neue',Arial,sans-serif;
+  --mono:'JetBrains Mono','SFMono-Regular',Consolas,monospace;
+  --gutter:max(16px,env(safe-area-inset-left,0px));
+  --gutter-r:max(16px,env(safe-area-inset-right,0px));
+  --maxw:1280px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter-r)}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-2)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:.6rem}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--accent)}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+.h-display{font-family:var(--display);text-transform:uppercase;line-height:.9;letter-spacing:-.01em}
+em.serif{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;color:var(--accent-2);font-weight:400}
+
+/* grain */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.5;mix-blend-mode:overlay}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:1rem}
+.logo{font-family:var(--display);font-size:1.5rem;letter-spacing:.02em}
+.logo span{color:var(--accent)}
+.nav nav{display:flex;gap:1.6rem;font-size:.9rem;font-weight:500}
+.nav nav a{position:relative;padding:.2rem 0;color:var(--fg-2);transition:color .2s}
+.nav nav a:hover{color:var(--fg)}
+.nav nav a::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:0;background:var(--accent);transition:width .25s}
+.nav nav a:hover::after{width:100%}
+.nav nav a.cta{color:var(--fg);border:1px solid var(--line);padding:.45rem .9rem;border-radius:999px}
+.nav nav a.cta:hover{border-color:var(--accent)}
+.nav nav a.cta::after{display:none}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--fg);font:inherit;font-size:.85rem;padding:.4rem .8rem;border-radius:999px;cursor:pointer}
+
+/* hero */
+.hero{position:relative;padding-block:clamp(2.5rem,6vw,5rem) 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:2rem;align-items:end}
+.hero-top{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;margin-bottom:2rem}
+.status{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-2)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:rec 1.6s infinite}
+@keyframes rec{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.hero h1{font-size:clamp(4.6rem,15vw,13.5rem);margin-left:-.04em}
+.hero h1 .l2{display:block;font-size:.36em;line-height:1;margin-top:.14em;letter-spacing:.01em}
+.hero-sub{max-width:34rem;color:var(--fg-2);font-size:1.05rem;margin:1.6rem 0 2rem}
+.hero-actions{display:flex;gap:.9rem;flex-wrap:wrap;margin-bottom:3rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.4rem;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid var(--line);transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#120804}
+.btn.primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
+.btn.ghost:hover{border-color:var(--fg)}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.frame{position:relative;aspect-ratio:3/4;max-width:100%;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.frame img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05);transform:scale(1.02);transition:transform 1.2s ease}
+.frame:hover img{transform:scale(1.06)}
+.frame .tc{position:absolute;left:14px;top:12px;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--fg);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:.3rem .5rem}
+.frame .corner{position:absolute;width:18px;height:18px;border:2px solid var(--fg);opacity:.8}
+.frame .c1{left:10px;bottom:10px;border-right:0;border-top:0}
+.frame .c2{right:10px;bottom:10px;border-left:0;border-top:0}
+.frame .cap{position:absolute;right:14px;top:12px;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--accent)}
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(2rem,5vw,4rem)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:1.4rem 0;border-right:1px solid var(--line);padding-right:1rem}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--display);font-size:2.4rem;line-height:1;font-weight:400;font-variant-numeric:tabular-nums}
+.stat span{color:var(--fg-2);font-size:.85rem}
+
+/* marquee */
+.marquee{overflow:hidden;border-bottom:1px solid var(--line);padding:1rem 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 38s linear infinite;font-family:var(--display);font-size:1.4rem;text-transform:uppercase;letter-spacing:.04em;color:var(--fg-2)}
+.marquee span{margin:0 1.6rem}
+.marquee span::before{content:"✦";color:var(--accent);margin-right:1.6rem;font-size:.9rem;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding-block:clamp(4rem,9vw,8rem)}
+.sec-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2rem;margin-bottom:clamp(2rem,5vw,4rem)}
+.sec-head h2{font-size:clamp(2.6rem,7vw,5.5rem);margin-top:1rem}
+.sec-head p{max-width:24rem;color:var(--fg-2);margin:0;font-size:.95rem}
+
+/* work */
+.work-list{display:grid;gap:clamp(3rem,7vw,6rem)}
+.project{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.project:nth-child(even){grid-template-columns:1fr 1.2fr}
+.project:nth-child(even) .pimg{order:2}
+.pimg{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg-2);border:1px solid var(--line)}
+.pimg img{width:100%;height:100%;object-fit:cover;transition:transform .9s ease;filter:saturate(.9)}
+.project:hover .pimg img{transform:scale(1.04)}
+.pimg .idx{position:absolute;left:14px;top:12px;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;background:var(--bg);padding:.3rem .5rem;color:var(--accent)}
+.pcopy h3{font-family:var(--display);text-transform:uppercase;font-size:clamp(1.9rem,3.6vw,3rem);line-height:.95}
+.pcopy .meta{margin:.6rem 0 1.2rem}
+.pcopy p{color:var(--fg-2);margin:0 0 1.2rem;max-width:32rem}
+.pcopy ul{margin:0 0 1.4rem;padding:0;list-style:none;display:grid;gap:.5rem;font-size:.95rem}
+.pcopy li{display:flex;gap:.7rem}
+.pcopy li::before{content:"—";color:var(--accent);flex:none}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.tags span{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:.3rem .6rem;border-radius:999px;color:var(--fg-2)}
+
+/* reel strip */
+.reel{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.shot{position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line)}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .9s;filter:saturate(.85)}
+.shot:hover img{transform:scale(1.05)}
+.shot .lab{position:absolute;inset:auto 0 0 0;padding:1rem;background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 85%,transparent))}
+.shot .lab small{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.shot .lab b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.5rem}
+.sprockets{display:flex;gap:10px;justify-content:space-between;margin:0 0 1rem}
+.sprockets i{flex:1;height:8px;border:1px solid var(--line);border-radius:2px}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.about .frame{aspect-ratio:2/3;max-width:420px}
+.about-copy h2{font-size:clamp(2rem,4.5vw,3.6rem);line-height:1.05;margin:1rem 0 1.6rem;font-family:var(--serif);font-weight:400}
+.about-copy h2 em{color:var(--accent-2);font-style:italic}
+.about-copy p{color:var(--fg-2);max-width:36rem;margin:0 0 1rem}
+.services{margin-top:2.5rem;border-top:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:auto 1fr auto;gap:1.5rem;align-items:baseline;padding:1.1rem 0;border-bottom:1px solid var(--line);transition:padding-left .25s}
+.svc:hover{padding-left:.6rem}
+.svc .n{font-family:var(--mono);font-size:.7rem;color:var(--accent)}
+.svc h3{font-family:var(--display);text-transform:uppercase;font-size:1.5rem}
+.svc .tools{font-size:.85rem;color:var(--fg-2);text-align:right;max-width:18rem}
+
+/* experience */
+.xp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem)}
+.tl{border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:7rem 1fr;gap:1.2rem;padding:1.5rem 0;border-bottom:1px solid var(--line)}
+.job .when{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:var(--accent);padding-top:.35rem}
+.job h3{font-size:1.2rem;font-weight:600;font-family:var(--body)}
+.job .co{color:var(--fg-2);font-size:.9rem;margin:.2rem 0 .7rem}
+.job p{margin:0;color:var(--fg-2);font-size:.95rem}
+.edu li{display:grid;grid-template-columns:1.2rem 1fr;gap:.6rem;padding:.9rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.edu ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.edu li::before{content:"✦";color:var(--accent);font-size:.8rem;padding-top:.2rem}
+.edu li small{display:block;color:var(--fg-2)}
+
+/* contact */
+.contact{border-top:1px solid var(--line)}
+.contact h2{font-size:clamp(3rem,10vw,9rem)}
+.contact .big{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end}
+.rows{margin-top:3rem;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:8rem 1fr auto;gap:1rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.row .k{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-2)}
+.row .v{font-size:1.15rem;font-weight:500;word-break:break-all;min-width:0}
+.row a.v:hover{color:var(--accent-2)}
+.copy{background:none;border:1px solid var(--line);color:var(--fg-2);font:inherit;font-size:.8rem;padding:.4rem .8rem;border-radius:999px;cursor:pointer}
+.copy:hover{border-color:var(--accent);color:var(--fg)}
+.form{margin-top:3rem;display:grid;gap:1rem;max-width:40rem}
+.form label{display:grid;gap:.4rem;font-size:.8rem;color:var(--fg-2);font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.form input,.form textarea,.form select{background:var(--bg-2);border:1px solid var(--line);color:var(--fg);font:inherit;font-size:1rem;padding:.8rem .9rem;border-radius:4px;width:100%}
+.form input:focus,.form textarea:focus,.form select:focus{outline:none;border-color:var(--accent)}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.note{font-size:.85rem;color:var(--fg-2);margin:0}
+footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;font-size:.85rem;color:var(--fg-2)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer a:hover{color:var(--fg)}
+
+/* reveal */
+.rv{opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){.marquee div,.status i{animation:none}}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .frame{max-width:420px}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+  .project,.project:nth-child(even){grid-template-columns:1fr}
+  .project:nth-child(even) .pimg{order:0}
+  .about .wrap,.xp{grid-template-columns:1fr}
+  .sec-head{grid-template-columns:1fr}
+  .contact .big{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr;gap:1rem}
+  .shot{aspect-ratio:4/3}
+  .nav nav{display:none;position:absolute;left:0;right:0;top:64px;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:1rem var(--gutter) 1.4rem}
+  .nav nav.open{display:flex}
+  .menu-btn{display:inline-block}
+  .svc{grid-template-columns:auto 1fr}
+  .svc .tools{grid-column:2;text-align:left;max-width:none}
+  .row{grid-template-columns:1fr auto}
+  .row .k{grid-column:1/-1}
+  .form .two{grid-template-columns:1fr}
+  .job{grid-template-columns:1fr;gap:.3rem}
+}
+</style>
+
+<svg class="grain" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Lohith D home">LD<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav id="mainNav">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a class="cta" href="https://lohith0223.github.io/lohith-portfolio/assets/Lohith%20D_Resume-TPNXQ5cI.pdf" target="_blank" rel="noreferrer">Resume ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding-bottom:0">
+    <div class="wrap">
+      <div>
+        <div class="hero-top">
+          <span class="status"><i></i> Rec · Available for work</span>
+          <span class="mono">Bengaluru, IN</span>
+        </div>
+        <h1 class="h-display">Lohith D
+          <span class="l2">I create. I edit. I build. <em class="serif">I tell stories.</em></span>
+        </h1>
+        <p class="hero-sub">Creative media editor and frontend developer. I cut promotional films, reels and brand visuals, and ship the web experiences that carry them.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#work">Watch the work <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="#contact">Start a project</a>
+        </div>
+      </div>
+      <div class="frame">
+        <img src="img/hero.webp" alt="Lohith D outdoors, looking off-frame" width="900" height="1200" fetchpriority="high">
+        <span class="tc" id="tc">00:00:00:00</span>
+        <span class="cap">24 FPS · 4:3</span>
+        <span class="corner c1"></span><span class="corner c2"></span>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="wrap">
+        <div class="stat"><b>30+</b><span>Promotional videos, reels & brand assets edited</span></div>
+        <div class="stat"><b>2</b><span>Web products built and shipped</span></div>
+        <div class="stat"><b>3</b><span>Disciplines: video, design, code</span></div>
+        <div class="stat"><b>8.04</b><span>CGPA, BCA · Bangalore University</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div>
+    <span>Premiere Pro</span><span>After Effects</span><span>CapCut</span><span>Illustrator</span><span>Lightroom</span><span>Canva</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Motion Graphics</span><span>Branding</span><span>Photography</span><span>Videography</span><span>Event Coordination</span>
+    <span>Premiere Pro</span><span>After Effects</span><span>CapCut</span><span>Illustrator</span><span>Lightroom</span><span>Canva</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Motion Graphics</span><span>Branding</span><span>Photography</span><span>Videography</span><span>Event Coordination</span>
+  </div></div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><p class="eyebrow">Selected work</p><h2 class="h-display">Things I've<br>made & cut</h2></div>
+        <p>Three pieces that show the range: a media programme, a full product build, and a fast frontend.</p>
+      </div>
+      <div class="work-list">
+
+        <article class="project rv">
+          <div class="pimg"><img src="img/media.jpg" alt="Creative media programme for the MBA department" loading="lazy"><span class="idx">01 / Media</span></div>
+          <div class="pcopy">
+            <h3>Creative media programme</h3>
+            <p class="mono meta">BGSCET · MBA Department · 2025–2026</p>
+            <p>Promotional videos, reels, branding assets and event campaigns for the MBA department, run end to end.</p>
+            <ul>
+              <li>Edited 30+ promotional videos, reels and branded content pieces.</li>
+              <li>Coordinated promotional activities and events from planning to delivery.</li>
+              <li>Built visual campaigns that kept communication consistent across channels.</li>
+            </ul>
+            <div class="tags"><span>Video editing</span><span>Branding</span><span>Event coordination</span><span>Content</span></div>
+          </div>
+        </article>
+
+        <article class="project rv">
+          <div class="pimg"><img src="img/library.webp" alt="Online Library Management System dashboard" loading="lazy"><span class="idx">02 / Build</span></div>
+          <div class="pcopy">
+            <h3>Online Library Management System</h3>
+            <p class="mono meta">Full-stack · Django</p>
+            <p>A complete library platform with secure admin and student roles, catalogue management, issue and return tracking, fines, and search.</p>
+            <ul>
+              <li>Role-based authentication for admin and student users.</li>
+              <li>Book catalogue, issue/return workflows, notifications and fine tracking.</li>
+              <li>Search-based discovery with dashboards built for clarity.</li>
+            </ul>
+            <div class="tags"><span>Python</span><span>Django</span><span>MySQL</span><span>JavaScript</span><span>jQuery</span></div>
+          </div>
+        </article>
+
+        <article class="project rv">
+          <div class="pimg"><img src="img/meal.webp" alt="Meal Finder website screens" loading="lazy"><span class="idx">03 / Frontend</span></div>
+          <div class="pcopy">
+            <h3>Meal Finder</h3>
+            <p class="mono meta">Doctor Java Technologies · Internship · 2025</p>
+            <p>A clean, responsive meal discovery site built around search, filtering and recipe exploration.</p>
+            <ul>
+              <li>Live recipe data with category-based filtering.</li>
+              <li>Responsive layout and detail cards, mobile-first.</li>
+              <li>A simpler flow for finding meals, ingredients and ideas.</li>
+            </ul>
+            <div class="tags"><span>API integration</span><span>Responsive UI</span><span>JavaScript</span><span>Search & filters</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="reel">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><p class="eyebrow">Visual reel</p><h2 class="h-display">Frames &amp; stills</h2></div>
+        <p>Reels, campaign visuals and photography from the same eye.</p>
+      </div>
+      <div class="sprockets" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="strip rv">
+        <a class="shot" href="https://www.instagram.com/_.lohith._02" target="_blank" rel="noreferrer"><img src="img/reels.webp" alt="Reel still" loading="lazy"><div class="lab"><small>Reels</small><b>Motion stories</b></div></a>
+        <a class="shot" href="https://www.instagram.com/_.lohith._02" target="_blank" rel="noreferrer"><img src="img/branding.webp" alt="Campaign visual" loading="lazy"><div class="lab"><small>Branding</small><b>Campaign visuals</b></div></a>
+        <a class="shot" href="https://www.instagram.com/_.lohith._02" target="_blank" rel="noreferrer"><img src="img/photo.webp" alt="Photograph" loading="lazy"><div class="lab"><small>Photography</small><b>Frames from life</b></div></a>
+      </div>
+      <div class="sprockets" aria-hidden="true" style="margin:1rem 0 0"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <div class="frame rv"><img src="img/about.webp" alt="Lohith D smiling" loading="lazy" width="800" height="1200"><span class="cap">Still · 02</span><span class="corner c1"></span><span class="corner c2"></span></div>
+      <div class="about-copy rv">
+        <p class="eyebrow">About</p>
+        <h2>I work where <em>the cut</em>, the brand and the code meet.</h2>
+        <p>I'm Lohith, a BCA graduate with a strong eye for visual storytelling, performance-driven content and useful digital experiences. My work sits between video editing, branding, frontend development and creative coordination.</p>
+        <p>From editing promotional videos and reels to crafting frontend experiences, I turn ideas into clean, engaging content that looks sharp and works across screens.</p>
+        <div class="services">
+          <div class="svc"><span class="n">A</span><h3>Video editing</h3><span class="tools">Premiere Pro · After Effects · CapCut · Motion graphics</span></div>
+          <div class="svc"><span class="n">B</span><h3>Design &amp; branding</h3><span class="tools">Illustrator · Lightroom · Canva · Campaign visuals</span></div>
+          <div class="svc"><span class="n">C</span><h3>Frontend development</h3><span class="tools">HTML · CSS · JavaScript · Responsive UI</span></div>
+          <div class="svc"><span class="n">D</span><h3>Creative coordination</h3><span class="tools">Photography · Videography · Events · Content</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><p class="eyebrow">Experience</p><h2 class="h-display">Where I've<br>worked</h2></div>
+      </div>
+      <div class="xp">
+        <div class="tl rv">
+          <div class="job">
+            <span class="when">2025 — 2026</span>
+            <div><h3>Creative Media Editor &amp; Program Coordinator</h3><p class="co">BGS College of Engineering and Technology · MBA Department</p><p>Edited 30+ promotional videos, reels and branding assets while running promotional activities, events and creative campaigns.</p></div>
+          </div>
+          <div class="job">
+            <span class="when">2025</span>
+            <div><h3>Frontend Developer Intern</h3><p class="co">Doctor Java Technologies</p><p>Built a responsive Meal Finder website with live API integration, search, filters and recipe detail pages.</p></div>
+          </div>
+        </div>
+        <div class="edu rv">
+          <p class="eyebrow" style="margin-bottom:1rem">Education &amp; certifications</p>
+          <ul>
+            <li><div>Bachelor of Computer Applications (BCA) <small>BGS Institute of Management, Bangalore University · CGPA 8.04</small></div></li>
+            <li><div>Web Full-Stack Development <small>Doctor Java Technologies</small></div></li>
+            <li><div>Data Science Certification</div></li>
+            <li><div>Pre-University Education <small>BGS PU College, Magadi</small></div></li>
+            <li><div>High School <small>Sri Maruthi Public School, Magadi</small></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="big rv">
+        <div><p class="eyebrow">Have an idea?</p><h2 class="h-display">Let's make<br>something <em class="serif">worth watching.</em></h2></div>
+        <a class="btn primary" href="mailto:happydeath2004@gmail.com">Email me <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="rows rv">
+        <div class="row"><span class="k">Email</span><a class="v" href="mailto:happydeath2004@gmail.com">happydeath2004@gmail.com</a><button class="copy" data-copy="happydeath2004@gmail.com">Copy</button></div>
+        <div class="row"><span class="k">Phone</span><a class="v" href="tel:+918431761728">+91 84317 61728</a><button class="copy" data-copy="+918431761728">Copy</button></div>
+        <div class="row"><span class="k">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/lohithd" target="_blank" rel="noreferrer">linkedin.com/in/lohithd ↗</a><span></span></div>
+        <div class="row"><span class="k">Instagram</span><a class="v" href="https://www.instagram.com/_.lohith._02" target="_blank" rel="noreferrer">@_.lohith._02 ↗</a><span></span></div>
+      </div>
+      <form class="form rv" id="enquiry">
+        <div class="two">
+          <label>Name <input id="f-name" name="name" required placeholder="Your name"></label>
+          <label>Email <input id="f-email" name="email" type="email" required placeholder="you@example.com"></label>
+        </div>
+        <label>Project type
+          <select id="f-type" name="projectType" required>
+            <option value="" disabled selected>Choose one</option>
+            <option>Video editing</option><option>Photography</option><option>Branding / social content</option><option>Frontend development</option><option>Creative collaboration</option>
+          </select>
+        </label>
+        <label>Message <textarea id="f-msg" name="message" rows="5" required placeholder="Tell me about your idea"></textarea></label>
+        <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+          <button class="btn primary" type="submit">Send enquiry</button>
+          <p class="note" id="formNote">Opens your mail app with the message filled in.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Lohith D · Bengaluru</span>
+    <span><a href="https://www.linkedin.com/in/lohithd" target="_blank" rel="noreferrer">LinkedIn</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/_.lohith._02" target="_blank" rel="noreferrer">Instagram</a> &nbsp;·&nbsp; <a href="https://lohith0223.github.io/lohith-portfolio/assets/Lohith%20D_Resume-TPNXQ5cI.pdf" target="_blank" rel="noreferrer">Resume</a></span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+// mobile menu
+const mb=document.getElementById('menuBtn'),nav=document.getElementById('mainNav');
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+// running timecode on the hero frame
+const tc=document.getElementById('tc');let f=0;
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!rm){setInterval(()=>{f=(f+1)%(24*60*60*24);const fr=f%24,s=Math.floor(f/24)%60,m=Math.floor(f/1440)%60,h=Math.floor(f/86400);tc.textContent=[h,m,s,fr].map(n=>String(n).padStart(2,'0')).join(':')},1000/24)}
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// copy buttons
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.copy;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'}
+  setTimeout(()=>b.textContent='Copy',1500)}));
+// enquiry form -> mailto with body prefilled
+document.getElementById('enquiry').addEventListener('submit',e=>{
+  e.preventDefault();
+  const g=id=>document.getElementById(id).value.trim();
+  const sub=encodeURIComponent('Portfolio enquiry: '+g('f-type'));
+  const body=encodeURIComponent(`Name: ${g('f-name')}\nEmail: ${g('f-email')}\nProject: ${g('f-type')}\n\n${g('f-msg')}`);
+  location.href=`mailto:happydeath2004@gmail.com?subject=${sub}&body=${body}`;
+  document.getElementById('formNote').textContent='If your mail app did not open, copy the email above and send it directly.';
+});
+</script>
+
+</body></html>
